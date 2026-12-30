@@ -58,8 +58,7 @@ async def analyze_call(
         analysis_text = text
 
     # 3. Invoke Domain Service for content and advisory evaluation
-    response = AnalyzerService.analyze_transcript(analysis_text)
-    
+    response = await run_in_threadpool(AnalyzerService.analyze_transcript, analysis_text)
     # 4. Compute combined risk and label via Evidence Orchestrator
     from app.services.evidence_orchestrator import EvidenceOrchestrator
     
